@@ -1,0 +1,33 @@
+\documentclass[border=1pt]{standalone}
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+  \figbox{98}
+  \foreach \y/\h/\t in {0/19/Interface, -23/19/Orchestration, -46/29/Services, -79/19/Storage}{
+    \fill[panel] (0,\y) rectangle (176,\y-\h);
+    \draw[panel, fill=none] (0,\y) rectangle (176,\y-\h);
+    \node[font=\footnotesize\itshape, text=soft, rotate=90] at (4,\y-\h/2) {\t};}
+  \node[box=data/42]  (ui)  at (69,-9.5)  {\nd{XMB menu}{browser, \code{:3000}}};
+  \node[box=proc/42]  (nec) at (69,-32.5) {\nd{NEC}{routing, service lifecycle, \code{:8000}}};
+  \node[box=model/38] (ag)  at (148,-32.5){\nd{Terminal agents}{Claude, Codex, Antigravity}};
+  \node[box=proc/27] (cw)  at (27,-56.5)  {\nd{Courseworld}{courses, \code{:8008}}};
+  \node[box=model/27](hyp) at (69,-56.5)  {\nd{Hypatia}{RAG, agents, \code{:8006}}};
+  \node[box=proc/27] (al)  at (111,-56.5) {\nd{Alexandria}{media, \code{:8002}}};
+  \node[box=proc/27] (re)  at (153,-56.5) {\nd{Recipes}{cookbook, \code{:8014}}};
+  \node[box=store/111] (gfs) at (69,-88.5) {\nd{GFS}{one library across the Mac and its external drives}};
+  \node[box=store/27] (md) at (153,-88.5) {\nd{Markdown}{one file per recipe}};
+  \draw[flow,<->] (ui) -- (nec);
+  \draw[flow] ([yshift=1.6mm]nec.east) -- node[lab,above]{keystrokes} ([yshift=1.6mm]ag.west);
+  \draw[flow] ([yshift=-1.6mm]ag.west) -- node[lab,below]{reports} ([yshift=-1.6mm]nec.east);
+  \draw[draw=rule] (nec.south) -- (69,-44);
+  \foreach \n in {cw,al,re} \draw[flow] (69,-44) -| (\n.north);
+  \draw[flow] (69,-44) -- (hyp.north);
+  \draw[flow] (cw) -- node[lab,above]{query} (hyp);
+  \draw[flow] (al) -- node[lab,above]{text} (hyp);
+  \draw[flow] (re) -- node[lab,above]{video} (al);
+  \draw[flow] ([xshift=-7mm]al.south) -- ++(0,-4.5) -| node[lab,pos=.25,below]{recordings, captions, slide timelines} ([xshift=7mm]cw.south);
+  \draw[flow,<->] ([xshift=-7mm]cw.south) -- ([xshift=-7mm]cw.south |- gfs.north);
+  \draw[flow,<->] ([xshift=7mm]al.south) -- ([xshift=7mm]al.south |- gfs.north);
+  \draw[flow,<->] (re) -- (md);
+\end{tikzpicture}
+\end{document}

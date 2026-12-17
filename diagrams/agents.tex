@@ -1,0 +1,24 @@
+\documentclass[border=1pt]{standalone}
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+  \figbox{64}
+  \draw[panel] (59,0) rectangle (103,-64);
+  \draw[panel] (133,0) rectangle (176,-64);
+  \node[title] at (62,-4.6) {\textbf{NEC}};
+  \node[title] at (136,-4.6) {\textbf{tmux}, one session per job};
+  \node[box=data/32]  (you) at (18,-21) {\nd{User}{menu, search, LLM pane}};
+  \node[box=model/32] (orc) at (18,-50) {\nd{Orchestrator}{plans, spawns, answers}};
+  \node[box=proc/34]  (in)  at (81,-21) {\nd{Input}{one writer at a time per job}};
+  \node[box=store/34] (rep) at (81,-50) {\nd{Report log}{append-only, per job}};
+  \node[box=model/33] (a) at (154.5,-17) {\nd{Claude Code}{\code{claude}}};
+  \node[box=model/33] (b) at (154.5,-34.5) {\nd{Codex}{\code{codex}}};
+  \node[box=model/33] (c) at (154.5,-52) {\nd{Antigravity}{\code{agy}}};
+  \draw[flow] (you) -- node[lab,above]{message} (in);
+  \draw[flow] (orc.north) -- (18,-37) -- (46,-37) |- ([yshift=-3.6mm]in.west);
+  \draw[flow] (rep) -- node[lab,below]{results} (orc);
+  \draw[flow] (in.east) -- node[lab,above]{keystrokes} (133,-21);
+  \draw[flow] (133,-50) -- node[lab,above]{\code{agent\_report}} node[lab,below]{over MCP} (rep.east);
+  \node[lab] at (118,-27.4) {\code{paste-buffer}\\[-1pt]\code{send-keys Enter}};
+\end{tikzpicture}
+\end{document}

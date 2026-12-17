@@ -1,0 +1,32 @@
+\documentclass[border=1pt]{standalone}
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+  \figbox{93}
+  \draw[panel] (0,0) rectangle (176,-46);
+  \draw[panel] (0,-53) rectangle (176,-84);
+  \node[title] at (4,-4.6) {\pt{a}{Indexing, once per source}};
+  \node[title] at (4,-57.6) {\pt{b}{Answering, per question}};
+  \node[box=data/27]  (rec) at (19,-17)  {\nd{Recording}{lecture, video}};
+  \node[box=model/27] (asr) at (53.5,-17){\nd{Whisper}{large-v3-turbo, MLX}};
+  \node[box=data/27]  (tt)  at (88,-17)  {\nd{Timed transcript}{$(w_i,\,s_i,\,e_i)$}};
+  \node[box=model/27] (enc) at (122.5,-17){\nd{Encoder $f$}{bge-small-en-v1.5}};
+  \node[box=store/27] (idx) at (157,-17) {\nd{Vector index}{$f(d)$, time span}};
+  \node[box=data/27]  (cap) at (53.5,-36){\nd{Captions}{if already provided}};
+  \node[box=data/27]  (doc) at (88,-36)  {\nd{Documents}{slides, notes, books}};
+  \draw[flow] (rec)--(asr); \draw[flow] (asr)--(tt); \draw[flow] (tt)--(enc); \draw[flow] (enc)--(idx);
+  \draw[alt] (rec.south) |- (cap.west);
+  \draw[alt] (cap.east) -- (71,-36) |- ([yshift=-3.4mm]tt.west);
+  \draw[flow] (doc.east) -| (enc.south);
+  \node[box=data/21]  (q)  at (15.5,-70) {\nd{Question $q$}{LLM pane}};
+  \node[box=proc/21]  (ds) at (44.5,-70) {\nd{Dense search}{$\cos(f(q),f(d))$}};
+  \node[box=proc/21]  (rf) at (73.5,-70) {\nd{Rank fusion}{RRF, Eq.~1}};
+  \node[box=model/21] (ce) at (102.5,-70){\nd{Reranker}{bge-reranker-base}};
+  \node[box=model/21] (lm) at (131.5,-70){\nd{LLM}{local or remote}};
+  \node[box=data/21]  (an) at (160.5,-70){\nd{Answer}{[$n$] $\to$ page, clip}};
+  \draw[flow] (q)--(ds); \draw[flow] (ds)--(rf); \draw[flow] (rf)--(ce); \draw[flow] (ce)--(lm); \draw[flow] (lm)--(an);
+  \draw[flow] (idx.south) -- (157,-49.5) -| (ds.north);
+  \draw[alt] (lm.south) -- ++(0,-4) -| node[lab,pos=.25,fill=panel]{follow-up searches} (ds.south);
+  \key{2}{-89.6}
+\end{tikzpicture}
+\end{document}

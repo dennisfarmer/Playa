@@ -1,0 +1,23 @@
+\documentclass[border=1pt]{standalone}
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+  \figbox{73}
+  \draw[panel] (0,0) rectangle (176,-30);
+  \draw[panel] (0,-36) rectangle (176,-66);
+  \node[title] at (4,-4.6) {\pt{a}{Acquisition}};
+  \node[title] at (4,-40.6) {\pt{b}{Enrichment}};
+  \node[box=data/32] (site) at (22,-18)  {\nd{Lecture Capture}{course page, signed in}};
+  \node[box=proc/32] (list) at (66,-18)  {\nd{Recording list}{title, section, date}};
+  \node[box=proc/32] (prod) at (110,-18) {\nd{Player record}{layout, captions, snapshots}};
+  \node[box=proc/32] (dl)   at (154,-18) {\nd{Download queue}{MP4, resumable}};
+  \node[box=store/32](al)   at (22,-54)  {\nd{Alexandria}{keyed by course, lecture}};
+  \node[box=proc/32] (prep) at (66,-54)  {\nd{Lecture prep}{captions, view regions}};
+  \node[box=proc/32] (time) at (110,-54) {\nd{Slide timeline}{$\arg\max_p \mathrm{NCC}(I_t,P_p)$}};
+  \node[box=data/32] (cw)   at (154,-54) {\nd{Courseworld}{synchronized playback}};
+  \draw[flow] (site) -- (list); \draw[flow] (list) -- (prod); \draw[flow] (prod) -- (dl);
+  \draw[flow] (dl.south) -- (154,-33) -| ([xshift=12mm]al.north);
+  \draw[flow] (al) -- (prep); \draw[flow] (prep) -- (time); \draw[flow] (time) -- (cw);
+  \node[lab, anchor=west] at (2,-70.4) {$I_t$: slide snapshot at time $t$\quad $P_p$: page $p$ of the slide PDF\quad NCC: normalized cross-correlation};
+\end{tikzpicture}
+\end{document}

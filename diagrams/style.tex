@@ -1,0 +1,42 @@
+% Shared look of every figure: one width, one type size, one colour per role.
+% `make` compiles each figure twice; \darkmode is defined for GitHub's dark theme.
+\usepackage[T1]{fontenc}
+\usepackage{libertine}
+\usepackage[varqu,scaled=.92]{zi4}
+\usepackage{amsmath}
+\usepackage[libertine]{newtxmath}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\ifdefined\darkmode
+  \definecolor{ink}{HTML}{E6EDF3}\definecolor{soft}{HTML}{A3ADB8}\definecolor{rule}{HTML}{7D8793}
+  \definecolor{panel}{HTML}{12171E}\definecolor{edge}{HTML}{30363D}\definecolor{page}{HTML}{0D1117}
+  \definecolor{data}{HTML}{C9D1D9}\definecolor{proc}{HTML}{79B8FF}\definecolor{model}{HTML}{C9A6FF}\definecolor{store}{HTML}{7EE0A1}
+  \def\tint{13}
+\else
+  \definecolor{ink}{HTML}{1F2328}\definecolor{soft}{HTML}{57606A}\definecolor{rule}{HTML}{6E7781}
+  \definecolor{panel}{HTML}{F7F8FA}\definecolor{edge}{HTML}{D0D7DE}\definecolor{page}{HTML}{FFFFFF}
+  \definecolor{data}{HTML}{6E7781}\definecolor{proc}{HTML}{1F5FA8}\definecolor{model}{HTML}{6F42C1}\definecolor{store}{HTML}{1A7F4B}
+  \def\tint{7}
+\fi
+\newlength{\figw}\setlength{\figw}{176mm}
+\tikzset{
+  every picture/.style={color=ink, line width=.6pt, x=1mm, y=1mm, >={Stealth[length=4.6pt,width=3.8pt]}},
+  box/.style args={#1/#2}{draw=#1, fill=#1!\tint!page, rounded corners=1.6pt, align=center,
+    text width=#2mm, inner xsep=1.2mm, inner ysep=1mm, minimum height=13.5mm, font=\small},
+  flow/.style={->, draw=rule, rounded corners=1.5pt},
+  alt/.style={->, draw=rule, rounded corners=1.5pt, dash pattern=on 2.4pt off 1.6pt},
+  lab/.style={font=\footnotesize, text=soft, align=center, inner sep=1.2pt},
+  panel/.style={fill=panel, draw=edge, line width=.5pt, rounded corners=2.5pt},
+  title/.style={font=\small, anchor=west, inner sep=0pt},
+}
+\newcommand{\nd}[2]{\textbf{#1}\\[-.5pt]{\footnotesize\color{soft}#2}}
+\newcommand{\pt}[2]{\textbf{(#1)}\enspace #2}
+\newcommand{\code}[1]{{\ttfamily #1}}
+% \key{x}{y}: what the colours mean
+\newcommand{\key}[2]{\begin{scope}[shift={(#1,#2)}]
+  \foreach \c/\t/\x in {data/Data/0, proc/Process/14, model/Neural model/31, store/Stored/56}{
+    \draw[draw=\c, fill=\c!\tint!page, rounded corners=.6pt] (\x,-1.2) rectangle ++(3.4,2.4);
+    \node[lab, anchor=west] at (\x+3.8,0) {\t};}
+\end{scope}}
+\newcommand{\figbox}[1]{\path[use as bounding box] (0,0) rectangle (176,-#1);}
