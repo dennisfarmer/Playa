@@ -1,0 +1,37 @@
+\documentclass[border=1pt]{standalone}
+\input{style}
+% status colours: done = store, active = proc, waiting = data
+\begin{document}
+\begin{tikzpicture}
+  \figbox{124}
+  \draw[panel] (0,0) rectangle (176,-47);
+  \draw[panel] (0,-53) rectangle (176,-115);
+  \node[title] at (4,-4.6) {\pt{a}{Life of a task}};
+  \node[title] at (4,-57.6) {\pt{b}{Dependency graph, part of the real one}};
+  \node[box=data/32]  (bl) at (24,-17)  {\nd{Backlog}{wanted, not started}};
+  \node[box=proc/32]  (ac) at (88,-17)  {\nd{Active}{plan, progress log}};
+  \node[box=store/32] (dn) at (152,-17) {\nd{Done}{outcome, verification}};
+  \node[box=data/32]  (pa) at (88,-36)  {\nd{Paused}{next step written down}};
+  \draw[flow] (bl) -- node[lab,above]{prerequisites done} (ac);
+  \draw[flow] (ac) -- node[lab,above]{checks pass} (dn);
+  \draw[alt] ([xshift=-5mm]ac.south) -- ([xshift=-5mm]pa.north);
+  \draw[alt] ([xshift=5mm]pa.north) -- ([xshift=5mm]ac.south);
+  \node[box=store/36] (tt) at (25,-76.5) {\nd{Timed transcripts}{Alexandria}};
+  \node[box=store/36] (hy) at (25,-101) {\nd{Rename to Hypatia}{Hypatia}};
+  \node[box=proc/36]  (tq) at (88,-70) {\nd{Transcription queue}{Alexandria}};
+  \node[box=store/36] (lr) at (88,-87) {\nd{LectureRecap}{Alexandria}};
+  \node[box=store/36] (cc) at (88,-104) {\nd{Course chat}{Hypatia}};
+  \node[box=data/36]  (sp) at (151,-70) {\nd{Speaker labels}{Alexandria}};
+  \draw[flow] (tt.east) -- ++(9,0) |- (tq.west);
+  \draw[flow] (tt.east) -- ++(9,0) |- ([yshift=2.4mm]lr.west);
+  \draw[flow] (hy.east) -- ++(9,0) |- ([yshift=-2.4mm]lr.west);
+  \draw[flow] (hy.east) -- ++(9,0) |- (cc.west);
+  \draw[alt] (tq) -- node[lab,above]{waits} (sp);
+  \begin{scope}[shift={(2,-120)}]
+    \foreach \c/\t/\x in {store/Done/0, proc/Active/15, data/Waiting/32}{
+      \draw[draw=\c, fill=\c!\tint!page, rounded corners=.6pt] (\x,-1.2) rectangle ++(3.4,2.4);
+      \node[lab, anchor=west] at (\x+3.8,0) {\t};}
+    \node[lab, anchor=west] at (54,0) {$a \to b$: $b$ depends on $a$\quad second line: the service a task changes};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

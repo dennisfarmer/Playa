@@ -13,6 +13,7 @@ TABS = {
     "hypatia": ("Hypatia", '<circle cx="8" cy="3.6" r="1.7"/><circle cx="3.4" cy="12" r="1.7"/><circle cx="12.6" cy="12" r="1.7"/><path d="M7.2 5.1 4.2 10.5M8.8 5.1l3 5.4M5.1 12h5.8"/>'),
     "agents": ("Agents", '<rect x="1.6" y="2.6" width="12.8" height="10.8" rx="1.4"/><path d="m4.4 6 2.2 2-2.2 2M8.4 10.4h3"/>'),
     "recipes": ("Recipes", '<path d="M2.8 7.2h10.4v4.2a2 2 0 0 1-2 2H4.8a2 2 0 0 1-2-2z"/><path d="M1.2 8.6h1.6M13.2 8.6h1.6"/><path d="M5.8 5c-.8-.9.8-1.6 0-2.6M8 5c-.8-.9.8-1.6 0-2.6M10.2 5c-.8-.9.8-1.6 0-2.6"/>'),
+    "mouseion": ("Mouseion", '<path d="m1.8 4 1.3 1.3L5.6 2.6M1.8 8.6l1.3 1.3 2.5-2.7"/><path d="M8 4.2h6.2M8 8.8h6.2M8 13.2h6.2"/><rect x="2.2" y="11.8" width="2.8" height="2.8" rx=".6"/>'),
 }
 THEMES = {   # text, text of the open page, rule, fill of the open tab, accent (GitHub's own tab underline)
     "light": ("#59636e", "#1f2328", "#d1d9e0", "#f6f8fa", "#fd8c73"),

@@ -1,5 +1,5 @@
 # make: every diagram as SVG, for GitHub's light and dark themes
-NAMES = architecture leccap rag agents
+NAMES = architecture leccap rag agents mouseion
 all: $(NAMES:%=%-light.svg) $(NAMES:%=%-dark.svg)
 %-light.svg: %.tex style.tex
 	pdflatex -interaction=batchmode -halt-on-error -jobname=$*-light $< >/dev/null
