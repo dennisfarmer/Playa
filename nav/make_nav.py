@@ -14,9 +14,9 @@ TABS = {
     "agents": ("Agents", '<rect x="1.6" y="2.6" width="12.8" height="10.8" rx="1.4"/><path d="m4.4 6 2.2 2-2.2 2M8.4 10.4h3"/>'),
     "recipes": ("Recipes", '<path d="M2.8 7.2h10.4v4.2a2 2 0 0 1-2 2H4.8a2 2 0 0 1-2-2z"/><path d="M1.2 8.6h1.6M13.2 8.6h1.6"/><path d="M5.8 5c-.8-.9.8-1.6 0-2.6M8 5c-.8-.9.8-1.6 0-2.6M10.2 5c-.8-.9.8-1.6 0-2.6"/>'),
 }
-THEMES = {   # text, text of the open page, rule, fill of the open tab, accent
-    "light": ("#59636e", "#00274c", "#d1d9e0", "#eef3f8", "#00274c"),
-    "dark": ("#9198a1", "#ffffff", "#3d444d", "#1b2230", "#ffcb05"),
+THEMES = {   # text, text of the open page, rule, fill of the open tab, accent (GitHub's own tab underline)
+    "light": ("#59636e", "#1f2328", "#d1d9e0", "#f6f8fa", "#fd8c73"),
+    "dark": ("#9198a1", "#f0f6fc", "#3d444d", "#151b23", "#f78166"),
 }
 
 
